@@ -14,8 +14,12 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
+      # Download the repo first, so the action has somewhere to save the cards
+      - uses: actions/checkout@v4
+
       - uses: vn7n24fzkq/github-profile-summary-cards@release
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}   # built-in token, nothing to create
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
-          USERNAME: ${{ github.repository_owner }}    # your username, picked up automatically
+          USERNAME: ${{ github.repository_owner }}
+          BRANCH_NAME: main
