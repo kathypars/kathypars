@@ -1,0 +1,21 @@
+# Generates the GitHub stats cards and commits them into this repo
+# (folder: profile-summary-card-output/). Runs daily, or manually from the Actions tab.
+name: GitHub Profile Summary Cards
+
+on:
+  schedule:
+    - cron: "30 1 * * *"   # every day at 01:30 UTC
+  workflow_dispatch:        # "Run workflow" button in the Actions tab
+
+permissions:
+  contents: write           # needed to commit the generated SVGs
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: vn7n24fzkq/github-profile-summary-cards@release
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}   # built-in token, nothing to create
+        with:
+          USERNAME: ${{ github.repository_owner }}    # your username, picked up automatically
